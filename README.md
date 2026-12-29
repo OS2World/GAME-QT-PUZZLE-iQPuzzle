@@ -1,3 +1,16 @@
+# iQPuzzle for ArcaOS and OS/2 (Qt 6)
+
+A pentomino puzzle: fit all the pieces onto the board.
+
+* Original: https://github.com/ElTh0r0/iqpuzzle by Thorsten Roth, version 1.5.1.
+* Licence: GPL-3.0-or-later (COPYING).
+* **Alt+Enter** switches between full screen and window, **Ctrl+X** quits.
+* Needs the `qt6-qtbase`, `qt6-qtbase-gui` and `libcx` packages.
+* Build on ArcaOS with `compile.cmd` (needs `gcc-c++`, `make`, `qt6-qtbase-devel`).
+* Tried only in an ArcaOS virtual machine.
+
+---
+
 # iQPuzzle
 Repository: https://codeberg.org/ElTh0r0/iqpuzzle
 

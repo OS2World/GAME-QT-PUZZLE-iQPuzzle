@@ -1,0 +1,109 @@
+# Qt 6 build for OS/2 and ArcaOS (needs gcc-c++, make and qt6-qtbase-devel).
+# A plain Makefile: qmake cannot parse the include paths of this GCC.
+SHELL = /@unixroot/usr/bin/sh
+export SHELL
+QT = /@unixroot/usr/lib/qt6
+CXXFLAGS = $(EXTRAINC) -std=c++17 -O2 -Zomf -march=i686 -mstackrealign -DQT_NO_IPV6 -DQT_NO_DEBUG \
+           -I. -I$(QT)/include -I$(QT)/include/QtWidgets -I$(QT)/include/QtGui -I$(QT)/include/QtCore \
+            '-DAPP_NAME="iQPuzzle"' '-DAPP_VERSION="1.5.1"' '-DAPP_DESC="IQ challenging pentomino puzzle"' '-DAPP_COPY="(C) 2012-present Thorsten Roth"' -DQT_NO_FOREACH
+LDFLAGS = -Zomf -Zstack 0x2000 -Zhigh-mem -Zlinker "DISABLE 1121" -Zlinker /PM:PM -Zno-fork
+LIBS = $(EXTRALIB) -L$(QT)/lib -lQt6Widgets_dll -lQt6Gui_dll -lQt6Core_dll -lpthread -lcx
+OBJS = main.obj iqpuzzle.obj board.obj block.obj boarddialog.obj boardpreview.obj boardselection.obj highscore.obj settings.obj settingsdialog.obj moc_iqpuzzle.obj moc_board.obj moc_block.obj moc_boarddialog.obj moc_boardpreview.obj moc_boardselection.obj moc_highscore.obj moc_settings.obj moc_settingsdialog.obj qrc_data.obj qrc_translations.obj
+
+iqpuzzle.exe: $(OBJS)
+	g++ $(LDFLAGS) -o $@ $(OBJS) $(LIBS)
+
+.PHONY: qm
+qm:
+	$(QT)/bin/lrelease.exe -silent lang/iqpuzzle_bg.ts -qm lang/iqpuzzle_bg.qm
+	$(QT)/bin/lrelease.exe -silent lang/iqpuzzle_de.ts -qm lang/iqpuzzle_de.qm
+	$(QT)/bin/lrelease.exe -silent lang/iqpuzzle_fr.ts -qm lang/iqpuzzle_fr.qm
+	$(QT)/bin/lrelease.exe -silent lang/iqpuzzle_el_GR.ts -qm lang/iqpuzzle_el_GR.qm
+	$(QT)/bin/lrelease.exe -silent lang/iqpuzzle_it.ts -qm lang/iqpuzzle_it.qm
+	$(QT)/bin/lrelease.exe -silent lang/iqpuzzle_ko.ts -qm lang/iqpuzzle_ko.qm
+	$(QT)/bin/lrelease.exe -silent lang/iqpuzzle_nb_NO.ts -qm lang/iqpuzzle_nb_NO.qm
+	$(QT)/bin/lrelease.exe -silent lang/iqpuzzle_nl.ts -qm lang/iqpuzzle_nl.qm
+	$(QT)/bin/lrelease.exe -silent lang/iqpuzzle_pt.ts -qm lang/iqpuzzle_pt.qm
+	$(QT)/bin/lrelease.exe -silent lang/iqpuzzle_pt_BR.ts -qm lang/iqpuzzle_pt_BR.qm
+	$(QT)/bin/lrelease.exe -silent lang/iqpuzzle_ru.ts -qm lang/iqpuzzle_ru.qm
+	$(QT)/bin/lrelease.exe -silent lang/iqpuzzle_uk.ts -qm lang/iqpuzzle_uk.qm
+	$(QT)/bin/lrelease.exe -silent lang/iqpuzzle_zh_CN.ts -qm lang/iqpuzzle_zh_CN.qm
+	$(QT)/bin/lrelease.exe -silent lang/iqpuzzle_zh_TW.ts -qm lang/iqpuzzle_zh_TW.qm
+
+%.obj: %.cpp
+	g++ $(CXXFLAGS) -c -o $@ $<
+
+main.obj: main.cpp ui_iqpuzzle.h ui_boardpreview.h ui_boardselection.h ui_settingsdialog.h
+	g++ $(CXXFLAGS) -c -o $@ main.cpp
+
+iqpuzzle.obj: iqpuzzle.cpp ui_iqpuzzle.h ui_boardpreview.h ui_boardselection.h ui_settingsdialog.h
+	g++ $(CXXFLAGS) -c -o $@ iqpuzzle.cpp
+
+board.obj: board.cpp ui_iqpuzzle.h ui_boardpreview.h ui_boardselection.h ui_settingsdialog.h
+	g++ $(CXXFLAGS) -c -o $@ board.cpp
+
+block.obj: block.cpp ui_iqpuzzle.h ui_boardpreview.h ui_boardselection.h ui_settingsdialog.h
+	g++ $(CXXFLAGS) -c -o $@ block.cpp
+
+boarddialog.obj: boarddialog.cpp ui_iqpuzzle.h ui_boardpreview.h ui_boardselection.h ui_settingsdialog.h
+	g++ $(CXXFLAGS) -c -o $@ boarddialog.cpp
+
+boardpreview.obj: boardpreview.cpp ui_iqpuzzle.h ui_boardpreview.h ui_boardselection.h ui_settingsdialog.h
+	g++ $(CXXFLAGS) -c -o $@ boardpreview.cpp
+
+boardselection.obj: boardselection.cpp ui_iqpuzzle.h ui_boardpreview.h ui_boardselection.h ui_settingsdialog.h
+	g++ $(CXXFLAGS) -c -o $@ boardselection.cpp
+
+highscore.obj: highscore.cpp ui_iqpuzzle.h ui_boardpreview.h ui_boardselection.h ui_settingsdialog.h
+	g++ $(CXXFLAGS) -c -o $@ highscore.cpp
+
+settings.obj: settings.cpp ui_iqpuzzle.h ui_boardpreview.h ui_boardselection.h ui_settingsdialog.h
+	g++ $(CXXFLAGS) -c -o $@ settings.cpp
+
+settingsdialog.obj: settingsdialog.cpp ui_iqpuzzle.h ui_boardpreview.h ui_boardselection.h ui_settingsdialog.h
+	g++ $(CXXFLAGS) -c -o $@ settingsdialog.cpp
+
+moc_iqpuzzle.cpp: iqpuzzle.h
+	$(QT)/bin/moc.exe $< -o $@
+
+moc_board.cpp: board.h
+	$(QT)/bin/moc.exe $< -o $@
+
+moc_block.cpp: block.h
+	$(QT)/bin/moc.exe $< -o $@
+
+moc_boarddialog.cpp: boarddialog.h
+	$(QT)/bin/moc.exe $< -o $@
+
+moc_boardpreview.cpp: boardpreview.h
+	$(QT)/bin/moc.exe $< -o $@
+
+moc_boardselection.cpp: boardselection.h
+	$(QT)/bin/moc.exe $< -o $@
+
+moc_highscore.cpp: highscore.h
+	$(QT)/bin/moc.exe $< -o $@
+
+moc_settings.cpp: settings.h
+	$(QT)/bin/moc.exe $< -o $@
+
+moc_settingsdialog.cpp: settingsdialog.h
+	$(QT)/bin/moc.exe $< -o $@
+
+ui_iqpuzzle.h: iqpuzzle.ui
+	$(QT)/bin/uic.exe $< -o $@
+
+ui_boardpreview.h: boardpreview.ui
+	$(QT)/bin/uic.exe $< -o $@
+
+ui_boardselection.h: boardselection.ui
+	$(QT)/bin/uic.exe $< -o $@
+
+ui_settingsdialog.h: settingsdialog.ui
+	$(QT)/bin/uic.exe $< -o $@
+
+qrc_data.cpp: data/data.qrc qm
+	$(QT)/bin/rcc.exe -name data data/data.qrc -o $@
+
+qrc_translations.cpp: lang/translations.qrc qm
+	$(QT)/bin/rcc.exe -name translations lang/translations.qrc -o $@

@@ -1,6 +1,7 @@
 // SPDX-FileCopyrightText: 2012-2025 Thorsten Roth
 // SPDX-License-Identifier: GPL-3.0-or-later
 
+#include "os2keys.h"
 #include <QApplication>
 #include <QCommandLineParser>
 #include <QDebug>
@@ -25,6 +26,7 @@ auto main(int argc, char *argv[]) -> int {
 #endif
 
   QApplication app(argc, argv);
+  new Os2Keys(&app);
   app.setApplicationName(QStringLiteral(APP_NAME));
   app.setApplicationVersion(QStringLiteral(APP_VERSION));
   app.setApplicationDisplayName(QStringLiteral(APP_NAME));
